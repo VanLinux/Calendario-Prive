@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Privé</string>
+    <color name="icon_background">#211E2C</color>
+    <style name="Theme.Prive" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#211E2C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
