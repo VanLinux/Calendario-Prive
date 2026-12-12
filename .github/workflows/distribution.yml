@@ -27,6 +27,7 @@ jobs:
           export PRIVE_SIGNING_FILE="$RUNNER_TEMP/prive.jks"
           trap 'rm -f "$PRIVE_SIGNING_FILE"' EXIT
           if [[ -z "$STORE" ]]; then
+            unset PRIVE_SIGNING_FILE
             bash gradlew --no-daemon :app:assembleRelease
             echo "::warning::Falta configurar la firma de distribución"
             exit 0
