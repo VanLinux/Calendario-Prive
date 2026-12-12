@@ -91,6 +91,7 @@ fun SettingsPage(journal: Journal, session: JournalSession, policy: DevicePolicy
             }
             OutlinedButton(external.lock) { Text("Bloquear ahora") }
         }
+        CsvPanel(journal, session, external)
         BackupPanel(journal, session, policy, external) { frequency ->
             session.options { it.copy(reminder = frequency) }
             if (frequency != Reminder.OFF && Build.VERSION.SDK_INT >= 33) {
@@ -104,7 +105,7 @@ fun SettingsPage(journal: Journal, session: JournalSession, policy: DevicePolicy
         }
         Panel(Modifier.fillMaxWidth()) {
             Text("Acerca de Privé", style = MaterialTheme.typography.titleMedium)
-            Text("Versión 1.0.0 · Diario personal para Android")
+            Text("Versión 1.1.0 · Diario personal para Android")
             Text("Funciona sin cuenta ni conexión. Los registros y las fotos se guardan cifrados en este dispositivo.")
             Text("Interfaz en Kotlin y Jetpack Compose. Almacenamiento con Room y SQLCipher.")
             Text("Uso privado. Las bibliotecas conservan sus licencias de origen.", style = MaterialTheme.typography.bodySmall)

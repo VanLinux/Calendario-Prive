@@ -230,7 +230,7 @@ class BackupCodec(private val checkPhoto: (ByteArray, PhotoAsset) -> Unit) {
                         bytes.fill(0)
                     }
                 }
-                val manifest = Manifest(1, "1.0.0", Instant.now().toString(), journal.counts(), archive.files)
+                val manifest = Manifest(1, "1.1.0", Instant.now().toString(), journal.counts(), archive.files)
                 archive.write(MANIFEST, MAX_MANIFEST) { json.encodeToStream(manifest, it) }
                 currentCoroutineContext().ensureActive()
             }

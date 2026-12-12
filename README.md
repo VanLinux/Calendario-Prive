@@ -1,4 +1,8 @@
-# Calendario-Prive
+# Calendario-Privé 1.1.0
+
+En Ajustes puedes exportar encuentros y ciclos por separado en CSV sin cifrar. Para migrar usa Crear respaldo y Verificar antes de quitar una instalación de prueba. Restaurar reemplaza el diario. En Personas activa el seguimiento con consentimiento, registra el inicio y ajusta las estimaciones con la duración habitual o el historial. Puedes corregir cualquier fecha desde el perfil.
+
+Para configurar la primera firma desde Linux con GitHub CLI autenticado y JDK instalado, ejecuta `bash publicar.sh` desde la raíz del repositorio. Conserva una copia segura del directorio de firma. Para las siguientes publicaciones usa el flujo Distribuir Privé con la misma firma.
 
 Calendario personal para llevar registro de actividad sexual.
 
@@ -19,7 +23,7 @@ Privé es un diario personal para Android. Al desbloquearlo se abre el calendari
 
 [Descargas de Privé en GitHub](https://github.com/VanLinux/Calendario-Prive/releases)
 
-El mínimo declarado es Android 8.0 (API 26). Consulta qué versiones se probaron en [el reporte de pruebas](docs/TEST_REPORT.md). El identificador de la app es `com.vanlinux.prive`. La versión inicial usa `versionCode = 1`.
+El mínimo declarado es Android 8.0 (API 26). Consulta qué versiones se probaron en [el reporte de pruebas](docs/TEST_REPORT.md). El identificador de la app es `com.vanlinux.prive`. La versión inicial usa `versionCode = 2`.
 
 El APK de prueba se firma con el certificado de depuración del entorno. Para probarlo, abre el APK en Android y confirma la instalación o usa `adb install Prive-1.0.0-debug.apk` con la depuración USB habilitada. Configura primero un PIN, patrón o contraseña de Android. Compara el SHA-256 de la descarga con el reporte mediante `sha256sum Prive-1.0.0-debug.apk` en Linux o `Get-FileHash Prive-1.0.0-debug.apk` en PowerShell.
 
@@ -60,7 +64,7 @@ Para una distribución, conserva un almacén de claves autorizado y su copia seg
 
 Privé almacena los datos en el dispositivo y exporta una copia cifrada sólo al elegir el destino. El proveedor de archivos elegido puede administrar el .prive como cualquier otro archivo. Los datos de otras personas, especialmente fotos y seguimiento menstrual, requieren su consentimiento. La estimación del ciclo es orientativa. Los resultados de pruebas y capturas usan perfiles y registros sintéticos.
 
-La importación reemplaza el diario después de verificar la copia y confirmar. Las fotos se normalizan a JPEG de hasta 720 px en el lado mayor y se vuelven a codificar al importarlas. Para fotos se usa el selector de Android, con el selector de documentos del sistema cuando corresponde. La cámara directa, la fusión de respaldos y la exportación analítica CSV quedan fuera de 1.0. La opción mensual de recordatorio se ejecuta cada treinta días de forma aproximada.
+La importación reemplaza el diario después de verificar la copia y confirmar. Las fotos se normalizan a JPEG de hasta 720 px en el lado mayor y se vuelven a codificar al importarlas. Para fotos se usa el selector de Android, con el selector de documentos del sistema cuando corresponde. La cámara directa, y la fusión de respaldos quedan fuera de 1.0. La opción mensual de recordatorio se ejecuta cada treinta días de forma aproximada.
 
 - [Arquitectura y modelo de datos](docs/ARCHITECTURE.md)
 - [Formato de respaldo](docs/BACKUP_FORMAT.md)

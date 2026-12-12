@@ -1,5 +1,9 @@
 name: Distribuir Privé
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**']
 permissions:
   contents: write
 jobs:
@@ -23,13 +27,19 @@ jobs:
         run: |
           export PRIVE_SIGNING_FILE="$RUNNER_TEMP/prive.jks"
           trap 'rm -f "$PRIVE_SIGNING_FILE"' EXIT
-          test -n "$STORE"
+          if [[ -z "$STORE" ]]; then
+            bash gradlew --no-daemon :app:assembleRelease
+            echo "::warning::Falta configurar la firma de distribución"
+            exit 0
+          fi
           echo "$STORE" | base64 -d > "$PRIVE_SIGNING_FILE"
           bash gradlew --no-daemon :app:assembleRelease
           cp app/build/outputs/apk/release/app-release.apk Prive-1.1.0.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify Prive-1.1.0.apk
           sha256sum Prive-1.1.0.apk > SHA256SUMS
-      - env:
+      - if: hashFiles('Prive-1.1.0.apk') != ''
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view v1.1.0 >/dev/null 2>&1; then exit 0; fi
           gh release create v1.1.0 Prive-1.1.0.apk SHA256SUMS --target "$GITHUB_SHA" --title "Privé 1.1.0" --notes "Exportación CSV de encuentros y ciclos. Fechas editables por perfil. Antes de sustituir la versión debug, crea y verifica un respaldo .prive."

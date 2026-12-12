@@ -32,6 +32,10 @@ fun CyclesPanel(person: Person, journal: Journal, session: JournalSession) {
         Text(CYCLE_NOTICE, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (!person.tracking) Text("Seguimiento pausado. Los registros previos siguen disponibles para eliminarse.")
         else {
+            if (report.last == null) Text("Registra la fecha de inicio. En Ajustar estimaciones puedes activar la predicción e indicar la duración habitual del ciclo.")
+            periods.filter { it.kind == Bleeding.MENSTRUAL }.maxByOrNull { it.start }?.let { latest ->
+                TextButton({ editor = latest }) { Text("Corregir última menstruación") }
+            }
             if (report.day != null) Text("Día desde el último inicio · ${report.day}")
             if (report.last != null) Text("Último inicio registrado · ${report.last.shortLabel()}")
             val cycle = report.cycle
@@ -57,7 +61,7 @@ fun CyclesPanel(person: Person, journal: Journal, session: JournalSession) {
                     style = MaterialTheme.typography.bodySmall)
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button({ editor = Period(personId = person.id, start = today.toString()) }) { Text("Registrar sangrado") }
+                Button({ editor = Period(personId = person.id, start = today.toString()) }) { Text("Registrar menstruación") }
                 TextButton({ configuring = true }) { Text("Ajustar estimaciones") }
             }
         }
@@ -69,7 +73,7 @@ fun CyclesPanel(person: Person, journal: Journal, session: JournalSession) {
                 period.end?.let { LocalDate.parse(it).shortLabel() } ?: "Fin sin registrar").joinToString(" · "))
             if (period.notes.isNotBlank()) Text(period.notes)
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (person.tracking) TextButton({ editor = period }) { Text("Editar") }
+                if (person.tracking) TextButton({ editor = period }) { Text("Editar fechas") }
                 TextButton({ erase = period }) { Text("Eliminar", color = MaterialTheme.colorScheme.error) }
             }
         }
