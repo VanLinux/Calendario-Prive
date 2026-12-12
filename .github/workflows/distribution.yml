@@ -1,0 +1,35 @@
+name: Distribuir Privé
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+      - name: Generar APK firmado
+        env:
+          STORE: ${{ secrets.PRIVE_KEYSTORE_BASE64 }}
+          PRIVE_SIGNING_STORE_PASSWORD: ${{ secrets.PRIVE_SIGNING_STORE_PASSWORD }}
+          PRIVE_SIGNING_KEY_PASSWORD: ${{ secrets.PRIVE_SIGNING_KEY_PASSWORD }}
+          PRIVE_SIGNING_ALIAS: ${{ secrets.PRIVE_SIGNING_ALIAS }}
+        run: |
+          export PRIVE_SIGNING_FILE="$RUNNER_TEMP/prive.jks"
+          trap 'rm -f "$PRIVE_SIGNING_FILE"' EXIT
+          test -n "$STORE"
+          echo "$STORE" | base64 -d > "$PRIVE_SIGNING_FILE"
+          bash gradlew --no-daemon :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk Prive-1.1.0.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify Prive-1.1.0.apk
+          sha256sum Prive-1.1.0.apk > SHA256SUMS
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.1.0 Prive-1.1.0.apk SHA256SUMS --target "$GITHUB_SHA" --title "Privé 1.1.0" --notes "Exportación CSV de encuentros y ciclos. Fechas editables por perfil. Antes de sustituir la versión debug, crea y verifica un respaldo .prive."
